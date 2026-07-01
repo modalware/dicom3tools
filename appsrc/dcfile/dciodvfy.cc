@@ -3977,6 +3977,33 @@ checkUIDsAreNotReusedForDifferentEntities(AttributeList &list,bool verbose,bool 
 	return success;
 }
 
+static bool
+checkConsistencyOfWholeSlideMicroscopyAttributes(AttributeList &list,bool verbose,bool newformat,TextOutputStream &log) {
+//cerr << "checkConsistencyOfWholeSlideMicroscopyAttributes():" << endl;
+	bool success=true;
+
+	char *vImageType;
+	Attribute *aImageType=list[TagFromName(ImageType)];
+	if (aImageType && aImageType->getValue(2,vImageType)) {
+//cerr << "checkConsistencyOfWholeSlideMicroscopyAttributes(): ImageType Value 3 = " << vImageType << endl;
+		if (strcmp(vImageType,"LABEL") == 0 || strcmp(vImageType,"OVERVIEW") == 0) {
+			Attribute *aPyramidUID=list[TagFromName(PyramidUID)];
+			char *vPyramidUID=AttributeValue(aPyramidUID,"");
+			if (strlen(vPyramidUID) > 0) {
+			 	if (newformat) {
+					log << WMsgDCF(MMsgDC(PyramidUIDPresentInLabelOrOverviewImage),aPyramidUID) << endl;
+				}
+				else {
+					log << WMsgDC(PyramidUIDPresentInLabelOrOverviewImage) << endl;
+				}
+				delete[] vPyramidUID;
+			}
+		}
+	}
+
+	return success;
+}
+
 int
 main(int argc, char *argv[])
 {
@@ -4124,6 +4151,8 @@ main(int argc, char *argv[])
 	if (!checkUIDsAreNotReusedForDifferentEntities(list,verbose,newformat,log)) success = false;
 	
 	if (!checkCodeSequenceItemsAreNotUnknown(list,verbose,newformat,allpffgitems,log)) success = false;	// (000589)
+	
+	if (!checkConsistencyOfWholeSlideMicroscopyAttributes(list,verbose,newformat,log)) success = false;	// (000577)
 
 	if (!list.validatePrivate(verbose,newformat,allpffgitems,log)) success = false;
 	
