@@ -126,6 +126,8 @@ Index="IllegalZeroBytesWhenExplicitVRExpected"		English="Illegal zero bytes wher
 Index="ImagedVolumeHeightInconsistentWithTotalPixelMatrixRowsAndPixelSpacing"		English="ImagedVolumeHeight inconsistent with TotalPixelMatrixRows and PixelSpacing"
 Index="ImagedVolumeWidthInconsistentWithTotalPixelMatrixColumnsAndPixelSpacing"		English="ImagedVolumeWidth inconsistent with TotalPixelMatrixColumns and PixelSpacing"
 Index="IncorrectExplicitVRInsideFixedLengthSequenceEncodedAsUnknownVR"			English="Incorrect Explicit VR inside fixed length sequence encoded as UN VR - Implicit VR required"
+Index="IncorrectLengthOfExtendedOffsetTable"		English="Incorrect Length of ExtendedOffsetTable"
+Index="IncorrectLengthOfExtendedOffsetTableLengths"		English="Incorrect Length of ExtendedOffsetTableLengths"
 Index="IncorrectShortVLForUROrUCOrUTOrUN"		English="Incorrect Short Value Length Form for UR, UC, UT or UN Value Representation"
 Index="InformationObject"			English="Information Object"
 Index="InsufficientInformationToCalculatePosition"	English="Insufficient information to calculate position"

@@ -3759,6 +3759,37 @@ checkOffsetTables(AttributeList &list,istream& input_opener,bool verbose,bool ne
 						<< endl;
 				}
 			}
+			// (000641)
+			Uint32 expectedLength = vNumberOfFrames * 8;
+			Uint32 lengthOfExtendedOffsetTableInBytes = aExtendedOffsetTable->getVL();
+//cerr << "checkOffsetTables(): length of ExtendedOffsetTable attribute value in bytes = " << lengthOfExtendedOffsetTableInBytes << endl;
+			if (lengthOfExtendedOffsetTableInBytes != expectedLength) {
+				if (newformat) {
+					log << EMsgDCF(MMsgDC(IncorrectLengthOfExtendedOffsetTable),aExtendedOffsetTable);
+				}
+				else {
+					log << EMsgDC(IncorrectLengthOfExtendedOffsetTable);
+				}
+				log << " - actual length " << lengthOfExtendedOffsetTableInBytes << " (dec) "
+					<< " does not match expected value " << expectedLength << " (dec)"
+					<< endl;
+			}
+			Attribute *aExtendedOffsetTableLengths = list[TagFromName(ExtendedOffsetTableLengths)];
+			if (aExtendedOffsetTableLengths) {
+				Uint32 lengthOfExtendedOffsetTableLengthsInBytes = aExtendedOffsetTableLengths->getVL();
+//cerr << "checkOffsetTables(): length of ExtendedOffsetTableLengths attribute value in bytes = " << lengthOfExtendedOffsetTableLengthsInBytes << endl;
+				if (lengthOfExtendedOffsetTableLengthsInBytes != expectedLength) {
+					if (newformat) {
+						log << EMsgDCF(MMsgDC(IncorrectLengthOfExtendedOffsetTableLengths),aExtendedOffsetTableLengths);
+					}
+					else {
+						log << EMsgDC(IncorrectLengthOfExtendedOffsetTableLengths);
+					}
+					log << " - actual length " << lengthOfExtendedOffsetTableLengthsInBytes << " (dec) "
+						<< " does not match expected value " << expectedLength << " (dec)"
+						<< endl;
+				}
+			}
 		}
 //cerr << "checkOffsetTables(): getting ExtendedOffsetTable values" << endl;
 //			// this fails, since reading OV not implemented yet (only OtherVeryLongLargeAttribute, not ... SmallAttribute) :(

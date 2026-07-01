@@ -6518,6 +6518,10 @@ Condition="ReferencedSeriesSequencePresentAndInstanceDoesNotReferencesInstances"
 		Element="SourceInstanceSequence"		Operator="Or"	SequencePresentInPathFromRootHasItems="SharedFunctionalGroupsSequence"
 		Element="SourceInstanceSequence"		Operator="Or"	SequencePresentInPathFromRootFirstItemHasItems="PerFrameFunctionalGroupsSequence"
 
+		Element="ConversionSourceAttributesSequence"		Operator="Or"	SequenceHasItems=""
+		Element="ConversionSourceAttributesSequence"		Operator="Or"	SequencePresentInPathFromRootHasItems="SharedFunctionalGroupsSequence"
+		Element="ConversionSourceAttributesSequence"		Operator="Or"	SequencePresentInPathFromRootFirstItemHasItems="PerFrameFunctionalGroupsSequence"
+
 		Element="ReferencedImageSequence"		Operator="Or"	SequenceHasItems=""
 		Element="ReferencedImageSequence"		Operator="Or"	SequencePresentInPathFromRootHasItems="SharedFunctionalGroupsSequence"
 		Element="ReferencedImageSequence"		Operator="Or"	SequencePresentInPathFromRootFirstItemHasItems="PerFrameFunctionalGroupsSequence"

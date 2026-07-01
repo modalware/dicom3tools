@@ -1,3 +1,11 @@
+260624:	appsrc/dcfile/dciodvfy.cc,libsrc/src/locale/mesgtext.tpl: Check lengths of Extended Offset Table matches NumberOfFrames (000641)
+
+260624:	appsrc/dcfile/dcinfo.cc: Correct detection of empty Extended Offset Table (000640)
+
+260624:	appsrc/dcfile/dcinfo.cc: Report whether instance of concatenation or not (000639)
+
+260616:	libsrc/standard/condn.tpl: Do not complain about presence of Referenced Series Sequence in Common Instance Reference Module when images referenced from Conversion Source Attributes Sequence (000638)
+
 260613:	libsrc/standard/condn.tpl: Check whether or not IOD permits Segmented Lookup Table Data for other than images (000637)
 
 260613:	libsrc/standard/condn.tpl: Do not complain about presence of Referenced Series Sequence in Common Instance Reference Module when images referenced from Advanced Blending Sequence (000636)
