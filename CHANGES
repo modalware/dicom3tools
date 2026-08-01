@@ -1,3 +1,7 @@
+260701:	libsrc/standard/strval/base.tpl: Add 99PRAMANA CSD encountered
+
+260627:	libsrc/standard/elmdict/other.tpl: Add more Pramana WSI private data elements encountered
+
 260624:	appsrc/dcfile/dciodvfy.cc,libsrc/src/locale/mesgtext.tpl: Check lengths of Extended Offset Table matches NumberOfFrames (000641)
 
 260624:	appsrc/dcfile/dcinfo.cc: Correct detection of empty Extended Offset Table (000640)
