@@ -2816,6 +2816,19 @@
 
 (0077,0001) VERS="AGFA" VR="LO"   VM="1"		Owner="agfa/FixupStudyInstanceUid"			Keyword="?"					Name="?"
 
+(7FD9,0079) VERS="AGFA" VR="CS"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,007a) VERS="AGFA" VR="CS"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,007c) VERS="AGFA" VR="CS"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,0081) VERS="AGFA" VR="ST"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,0082) VERS="AGFA" VR="ST"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,0083) VERS="AGFA" VR="ST"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,0085) VERS="AGFA" VR="ST"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+(7FD9,0087) VERS="AGFA" VR="IS"   VM="1"		Owner="agfa/xeroViewer"			Keyword="?"					Name="?"
+
+(7FD9,0060) VERS="AGFA" VR="LO"   VM="1"		Owner="agfa/studyUpdate"			Keyword="?"					Name="?"
+
+(7FDD,0099) VERS="AGFA" VR="LO"   VM="1"		Owner="agfa/xeroverse"			Keyword="?"					Name="?"
+
 (3021,0001) VERS="GOO" VR="LT"   VM="1"		Owner="GOOGLE"			Keyword="?"					Name="?"
 (3021,0003) VERS="GOO" VR="LT"   VM="1"		Owner="GOOGLE"			Keyword="?"					Name="?"
 (3021,0004) VERS="GOO" VR="LT"   VM="1"		Owner="GOOGLE"			Keyword="?"					Name="?"
