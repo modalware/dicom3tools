@@ -1687,10 +1687,14 @@
 (0099,0004) VERS="SYN"  VR="US"   VM="1-n"	Owner="SYNARC_1.0"	Keyword="?"	Name="?"
 (0099,0005) VERS="SYN"  VR="LO"   VM="1"	Owner="SYNARC_1.0"	Keyword="?"	Name="?"
 
-(0009,0001) VERS="PMP" VR="UT"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileName"				Name="Original File Name"
-(0009,0002) VERS="PMP" VR="US"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFIFDIndex"			Name="Original TIFF IFD Index"
-(0009,0003) VERS="PMP" VR="UC"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileMACString"			Name="Original File MAC String"
-(0009,0004) VERS="PMP" VR="CS"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileMACAlgorithm"		Name="Original File MAC Algorithm"
+(0009,0001) VERS="PMP" VR="UT"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileName"						Name="Original File Name"
+(0009,0002) VERS="PMP" VR="US"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFIFDIndex"					Name="Original TIFF IFD Index"
+(0009,0003) VERS="PMP" VR="UC"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileMACString"					Name="Original File MAC String"
+(0009,0004) VERS="PMP" VR="CS"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalFileMACAlgorithm"				Name="Original File MAC Algorithm"
+(0009,0005) VERS="PMP" VR="UL"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFPhotometric"				Name="Original TIFF Photometric"
+(0009,0006) VERS="PMP" VR="UL"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFCompression"				Name="Original TIFF Compression"
+(0009,0007) VERS="PMP" VR="SH"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFCompressionColorSpace"		Name="Original TIFF Compression Color Space"
+(0009,0008) VERS="PMP" VR="SH"   VM="1"		Owner="PixelMed Publishing"							Keyword="OriginalTIFFCompressionQFactor"		Name="Original TIFF Compression Q Factor"
 
 (0011,0002) VERS="PMP" VR="UC"   VM="1"		Owner="PixelMed Publishing"							Keyword="StrainDescription"					Name="Strain Description"
 (0011,0003) VERS="PMP" VR="LO"   VM="1"		Owner="PixelMed Publishing"							Keyword="StrainNomenclature"				Name="Strain Nomenclature"
