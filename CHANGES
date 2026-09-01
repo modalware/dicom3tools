@@ -1,3 +1,7 @@
+260729:	libsrc/standard/elmdict/other.tpl: Update and add Sectra private data elements from PACS and VNA Workstation and Core CS 28.1, March 2026
+
+260728:	libsrc/standard/elmdict/other.tpl: Add Infinitt private data elements encountered
+
 260716:	libsrc/standard/elmdict/other.tpl: Add more PixelMed private data elements for TIFF conversion (bugs.mrmf 001474)
 
 260710:	libsrc/src/generic/datetype.cc: Fix memory leak and mmm creation logic (APY e-mail 2026/07/10)
