@@ -4,4 +4,4 @@
 
 #include "version.h"
 
-const char* dicom3tools_version_string = "1.00.snapshot.20260812170554";
+const char* dicom3tools_version_string = "1.00.snapshot.20260815070948";

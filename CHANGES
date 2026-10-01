@@ -1,3 +1,5 @@
+260815:	libsrc/standard/elmdict/other.tpl: Add Aperio private data elements with VR encountered
+
 260812:	libsrc/standard/module/vl.tpl,strval/base.tpl: Permit YBR_FULL_422 for JPEG 2000 Transfer Syntax for WSI (000647)
 
 260812:	appsrc/dcfile/dciodvfy.cc,libsrc/src/locale/mesgtext.tpl: Check JPEG 2000 compressed bitstream matches PhotometricInterpretation (000646)
