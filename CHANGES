@@ -1,3 +1,7 @@
+260901:	libsrc/src/locale/mesgtext.tpl,appsrc/dcfile/dciodvfy.cc: Check for UIDs that use ISO and ITU-T roots are valid range (000651)
+
+260901:	appsrc/dcfile/dciodvfy.cc: Correct check for instance UIDs that use NEMA root but are not standard well-known instances (000620)
+
 260822:	appsrc/dcfile/dcinfo.cc: Describe dimension information (000650)
 
 260816:	libsrc/standard/condn.tpl,,strval/base.tpl: Check recently added values of LossyImageCompressionMethod against current TransferSyntaxUID (000649)

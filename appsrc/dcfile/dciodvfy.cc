@@ -529,7 +529,7 @@ checkUIDs(AttributeList &list,bool verbose,bool newformat,bool allpffgitems,Text
 				char *value;
 				if (a->getValue(i,value)) {
 					if (value && strlen(value) >= 2) {
-						if (strncmp(value,"1.",2) != 0 && strncmp(value,"2.",2) != 0) {
+						if (strncmp(value,"0.",2) != 0 && strncmp(value,"1.",2) != 0 && strncmp(value,"2.",2) != 0) {	// (000651)
 							if (newformat) {
 								log << EMsgDCF(MMsgDC(IllegalRootForUID),a) << " = <" << value << ">" << endl;
 							}
@@ -540,6 +540,95 @@ checkUIDs(AttributeList &list,bool verbose,bool newformat,bool allpffgitems,Text
 							}
 							success = false;
 						}
+						// (000651)
+						// ISO 9834-1 ITU T Rec X.660 Annex A.3.2 "Six arcs are specified from the node with the primary integer value 0"
+						// makes unnecessary to check for ISO 9834-1 ITU T Rec X.660 Section 7.2.6 "the arcs beneath the root arcs 0 and 1 are restricted to forty arcs with primary integer values 0 to 39"
+						else if (strncmp(value,"0.",2) == 0
+							  && strncmp(value,"0.0.",4) != 0
+							  && strncmp(value,"0.1.",4) != 0
+							  && strncmp(value,"0.2.",4) != 0
+							  && strncmp(value,"0.3.",4) != 0
+							  && strncmp(value,"0.4.",4) != 0
+							  && strncmp(value,"0.5.",4) != 0
+						  ) {
+							if (newformat) {
+								log << EMsgDCF(MMsgDC(IllegalITUTArcRootForUID),a) << " = <" << value << ">" << endl;
+							}
+							else {
+								log << EMsgDC(IllegalITUTArcRootForUID) << " - \"" << value << "\" in ";
+								writeTagNumberAndNameToLog(a,list.getDictionary(),log);
+								log << endl;
+							}
+							success = false;
+						}
+						// (000651)
+						// ISO 9834-1 ITU T Rec X.660 Annex A.3.3.1 "The arcs below ... 0 ... have the primary integer values of 1 to 26"
+						// especially detects bad dummy value like "0.0.0.0"
+						else if (strncmp(value,"0.0.",4) == 0
+							  && strncmp(value,"0.0.1.",6) != 0
+							  && strncmp(value,"0.0.2.",6) != 0
+						  ) {
+							if (newformat) {
+								log << EMsgDCF(MMsgDC(IllegalITUTArcRootForUID),a) << " = <" << value << ">" << endl;
+							}
+							else {
+								log << EMsgDC(IllegalITUTArcRootForUID) << " - \"" << value << "\" in ";
+								writeTagNumberAndNameToLog(a,list.getDictionary(),log);
+								log << endl;
+							}
+							success = false;
+						}
+						// (000651)
+						// ISO 9834-1 ITU T Rec X.660 Annex A.3.4 "... have never been used and are of historical interest only"
+						// especially detects bad dummy value like "0.1.2.3"
+						else if (strncmp(value,"0.1.",4) == 0) {
+							if (newformat) {
+								log << EMsgDCF(MMsgDC(IllegalITUTArcRootForUID),a) << " = <" << value << ">" << endl;
+							}
+							else {
+								log << EMsgDC(IllegalITUTArcRootForUID) << " - \"" << value << "\" in ";
+								writeTagNumberAndNameToLog(a,list.getDictionary(),log);
+								log << endl;
+							}
+							success = false;
+						}
+						// (000651)
+						// ISO 9834-1 ITU T Rec X.660 Annex A.4.2 "Four arcs are specified from the node with the primary integer value 1"
+						// makes unnecessary to check for ISO 9834-1 ITU T Rec X.660 Section 7.2.6 "the arcs beneath the root arcs 0 and 1 are restricted to forty arcs with primary integer values 0 to 39"
+						else if (strncmp(value,"1.",2) == 0
+							  && strncmp(value,"1.0.",4) != 0
+							  && strncmp(value,"1.1.",4) != 0
+							  && strncmp(value,"1.2.",4) != 0
+							  && strncmp(value,"1.3.",4) != 0
+						  ) {
+							if (newformat) {
+								log << EMsgDCF(MMsgDC(IllegalISOArcRootForUID),a) << " = <" << value << ">" << endl;
+							}
+							else {
+								log << EMsgDC(IllegalISOArcRootForUID) << " - \"" << value << "\" in ";
+								writeTagNumberAndNameToLog(a,list.getDictionary(),log);
+								log << endl;
+							}
+							success = false;
+						}
+						// (000651)
+						// ISO 9834-1 ITU T Rec X.660 Annex A.5.5 "joint registration within a country"
+						// ISO/IEC 9834-8 ITU-T Rec. X.667 2.25 for UUIDs
+						else if (strncmp(value,"2.",2) == 0
+							  && strncmp(value,"2.16.",5) != 0
+							  && strncmp(value,"2.25.",5) != 0
+						  ) {
+							if (newformat) {
+								log << EMsgDCF(MMsgDC(IllegalJointArcRootForUID),a) << " = <" << value << ">" << endl;
+							}
+							else {
+								log << EMsgDC(IllegalJointArcRootForUID) << " - \"" << value << "\" in ";
+								writeTagNumberAndNameToLog(a,list.getDictionary(),log);
+								log << endl;
+							}
+							success = false;
+						}
+						/// will probably have been caught above but leave just in case ...
 						else if (strlen(value) >= 5 && strncmp(value,"2.999",5) == 0) {
 							if (newformat) {
 								log << EMsgDCF(MMsgDC(ExampleRootForUID),a) << " = <" << value << ">" << endl;
@@ -584,24 +673,24 @@ checkUIDs(AttributeList &list,bool verbose,bool newformat,bool allpffgitems,Text
 								 (
 								 	// Well-known SOP Instance UIDs
 								     strcmp(value,"1.2.840.10008.1.5.1") != 0	// Hot Iron Color Palette SOP Instance
-								  || strcmp(value,"1.2.840.10008.1.5.2") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.3") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.4") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.5") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.6") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.7") != 0
-								  || strcmp(value,"1.2.840.10008.1.5.8") != 0
-								  || strcmp(value,"1.2.840.10008.1.20.1.1") != 0
-								  || strcmp(value,"1.2.840.10008.1.20.2.1") != 0
-								  || strcmp(value,"1.2.840.10008.1.40.1") != 0
-								  || strcmp(value,"1.2.840.10008.1.42.1") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.1.17") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.1.17.376") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.1.25") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.1.40.1") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.4.1.1.201.1.1") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.4.34.5") != 0
-								  || strcmp(value,"1.2.840.10008.5.1.4.34.5.1") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.2") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.3") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.4") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.5") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.6") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.7") != 0
+								  && strcmp(value,"1.2.840.10008.1.5.8") != 0
+								  && strcmp(value,"1.2.840.10008.1.20.1.1") != 0
+								  && strcmp(value,"1.2.840.10008.1.20.2.1") != 0
+								  && strcmp(value,"1.2.840.10008.1.40.1") != 0
+								  && strcmp(value,"1.2.840.10008.1.42.1") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.1.17") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.1.17.376") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.1.25") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.1.40.1") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.4.1.1.201.1.1") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.4.34.5") != 0
+								  && strcmp(value,"1.2.840.10008.5.1.4.34.5.1") != 0
 								 )
 								) {
 									if (newformat) {
