@@ -1296,7 +1296,8 @@ StringValues="LossyImageCompressionMethod" {
 	ISO_15444_15 = High-Throughput JPEG 2000 Irreversible Compression,
 	ISO_13818_2 = MPEG2 Compression,
 	ISO_14496_10 = MPEG-4 AVC/H.264 Compression,
-	ISO_18181_1 = JPEG XL Lossy Compression
+	ISO_18181_1 = JPEG XL Lossy Compression,
+	ISO_23008_2 = HEVC/H.265 Compression
 }
 
 StringValues="ContentItemValueTypes" {
