@@ -1,3 +1,13 @@
+260812:	libsrc/standard/module/vl.tpl,strval/base.tpl: Permit YBR_FULL_422 for JPEG 2000 Transfer Syntax for WSI (000647)
+
+260812:	appsrc/dcfile/dciodvfy.cc,libsrc/src/locale/mesgtext.tpl: Check JPEG 2000 compressed bitstream matches PhotometricInterpretation (000646)
+
+260812:	appsrc/dcfile/dciodvfy.cc: Detect use of SRT identifier in SCT codes by checking for non-numeric characters (000645)
+
+260812:	include/dctool/attrtag.h,libsrc/src/dctool/attrmxls.cc,libsrc/src/locale/mesgtext.tpl: Report elements in private groups that are outside valid owner and private element range (000644)
+
+260812:	libsrc/standard/elmdict/other.tpl: Add Infinitt private data elements encountered
+
 260803:	libsrc/standard/elmdict/other.tpl: Add Agfa private data elements encountered
 
 260729:	libsrc/standard/elmdict/other.tpl: Update and add Sectra private data elements from PACS and VNA Workstation and Core CS 28.1, March 2026

@@ -973,6 +973,13 @@ StringValues="PhotometricInterpretationYBRRCTOrICTOrRGB" {
 	RGB
 }
 
+StringValues="PhotometricInterpretationYBRRCTOrICTOrRGBOrYBRFull422" {
+	YBR_RCT,
+	YBR_ICT,
+	YBR_FULL_422,
+	RGB
+}
+
 StringValues="PhotometricInterpretationYBRPartial420" {
 	YBR_PARTIAL_420
 }
@@ -983,6 +990,14 @@ StringValues="PhotometricInterpretationYBRFull" {
 
 StringValues="PhotometricInterpretationYBRFullOrRGBOrYBR_RCTOrYBR_ICT" {
 	YBR_FULL,
+	YBR_RCT,
+	YBR_ICT,
+	RGB
+}
+
+StringValues="PhotometricInterpretationYBRFullOrRGBOrYBR_RCTOrYBR_ICTOrYBRFull422" {
+	YBR_FULL,
+	YBR_FULL_422,
 	YBR_RCT,
 	YBR_ICT,
 	RGB

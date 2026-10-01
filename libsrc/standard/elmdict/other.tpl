@@ -749,6 +749,7 @@
 (0029,0010) VERS=""     VR="LO"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
 (0029,0020) VERS=""     VR="LT"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
 (0029,0030) VERS=""     VR="LT"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
+(0029,0040) VERS=""     VR="SQ"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
 (0029,0050) VERS=""     VR="LO"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
 (0029,0060) VERS=""     VR="LO"   VM="1"	Owner="INFINITT Healthcare"			Keyword="?"		Name="?"
 
