@@ -3515,3 +3515,21 @@ Module="Manufacturing3DModel"
 	Name="RecommendedDisplayCIELabValue"		Type="3"
 	Name="RecommendedPresentationOpacity"		Type="3"
 ModuleEnd
+
+DefineMacro="HierarchicalEvidenceReferenceMacro"
+	Sequence="ReferencedRawDataSequence"					Type="3"	VM="1-n"
+		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
+	SequenceEnd
+	Sequence="ReferencedWaveformSequence"					Type="3"	VM="1-n"
+		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
+	SequenceEnd
+	Sequence="ReferencedImageEvidenceSequence"				Type="1C"	VM="1-n"	Condition="ReferencedImageSequenceIsPresentInFunctionalGroupsAndNotLegacyConverted" mbpo="true"
+		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
+	SequenceEnd
+	Sequence="SourceImageEvidenceSequence"					Type="1C"	VM="1-n"	Condition="SourceImageSequenceIsPresentInFunctionalGroupsAndNotLegacyConverted" mbpo="true"
+		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
+	SequenceEnd
+	Sequence="ReferencedPresentationStateSequence"			Type="1C"	VM="1-n"	NoCondition=""	# real world
+		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
+	SequenceEnd
+MacroEnd
